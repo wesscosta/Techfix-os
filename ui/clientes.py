@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QFormLayout, QLineEdit, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFormLayout, QLineEdit, QVBoxLayout, QWidget, QMessageBox
 from ui.componentes import botao, tabela
 
 class PaginaClientes(QWidget):
@@ -16,3 +16,19 @@ class PaginaClientes(QWidget):
         self.tabela = tabela(["ID", "Nome" , "Telefone"])
         layout.addWidget(self.tabela)
         
+
+    def atualizar(self):
+        try:
+            preencher(self.tabela, listar_clientes(self.db))
+        except Exception as erro:
+            QMessageBox.warning(self,"Atencao", str(erro))
+    
+    def salvar(self):
+        try:
+            cadastrar_cliente(self.db, self.nome.text(), self.telefone.text())
+            self.nome.clear()
+            self.telefone.clear()
+            self.atualizar()
+        except Exception as erro:
+            QMessageBox.warning(self, "Atenção", str(erro))
+            

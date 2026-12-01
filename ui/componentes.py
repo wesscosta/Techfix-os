@@ -9,7 +9,7 @@ def tabela(colunas):
     widget = QTableWidget(0,len(colunas))
     widget.setHorizontalHeaderLabels(colunas)
     widget.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-    widget.setSelectionBehavior(QAbstractItemView.SelectionMode.SingleSelection)
+    widget.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
     widget.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
     widget.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
     return widget
